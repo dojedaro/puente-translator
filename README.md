@@ -6,7 +6,7 @@
 
 **A two-sided live interpreter for Korean ⇄ English and Spanish ⇄ Korean that gets Korean politeness right.** Korean grammar changes with how polite you are being: 존댓말 (polite) or 반말 (casual). Most translators pick one and stay there. Puente listens to how the Korean speaker talks and answers in the same speech level, and it carries that level into Spanish as _usted_ or _tú_.
 
-**[Watch the demo](https://dojedaro.github.io/puente-translator/)** (a scripted sample conversation; live translation runs inside claude.ai).
+**[Try it live on claude.ai](https://claude.ai/artifact/Gk8NtE8ZRWmZNfkmcewCfe)** (sign in with any Claude account; translation runs on your own plan) · **[Watch the demo](https://dojedaro.github.io/puente-translator/)** (a scripted sample conversation, no sign-in).
 
 It runs as a [Claude artifact](https://claude.ai): the translation calls Claude through the artifact runtime, so it uses the viewer's own Claude plan. There is no API key and no server.
 
@@ -68,15 +68,15 @@ One run (k = 1) of all 60 cases, plus the baseline arm, on the `quick` tier, wit
 
 ## Running it
 
-| Where                                     | What happens                                                                                                                              |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| claude.ai (the published artifact)        | Live translation, voice input and a Claude voice where the device supports them. Uses your Claude plan and asks for consent on first use. |
-| Anywhere else (GitHub Pages, `npm start`) | The page cannot reach Claude, so it plays a scripted sample conversation, clearly labelled. The eval panel explains that it needs Claude. |
+| Where                                                                                   | What happens                                                                                                                                                                                             |
+| --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [claude.ai (the published artifact)](https://claude.ai/artifact/Gk8NtE8ZRWmZNfkmcewCfe) | Live translation, voice input and a Claude voice where the device supports them. Uses your Claude plan and asks for consent on first use. Can be installed as a desktop app from the Claude desktop app. |
+| Anywhere else (GitHub Pages, `npm start`)                                               | The page cannot reach Claude, so it plays a scripted sample conversation, clearly labelled. The eval panel explains that it needs Claude.                                                                |
 
 ```bash
 npm install
 npm start          # http://127.0.0.1:4173
-npm run check      # format, lint, 50 unit tests, 9 browser tests (needs Google Chrome)
+npm run check      # format, lint, 50 unit tests, 10 browser tests (needs Google Chrome)
 ```
 
 The page is plain ES modules with no build step. It has to be served over HTTP, because modules do not load from `file://`.
@@ -107,6 +107,7 @@ The page is plain ES modules with no build step. It has to be served over HTTP, 
 
 - Translation needs claude.ai. A standalone version would need a server holding an API key, which this project avoids on purpose.
 - On iPhone the artifact runtime offers neither dictation nor the Claude voice. People type or use the keyboard's mic key, and the phone's own voices read translations aloud (Premium or Enhanced voices sound much better).
+- Claude's mic is offered in a Chromium browser tab and beside a chat in the Claude desktop app, not in an installed app window or to viewers outside the owner's organization. Where it is missing, the mic button points to the computer's own voice typing (Windows key + H, or Fn twice on a Mac).
 - Speech levels are reduced to two (존댓말 and 반말). Korean has more, and the right one depends on relationships the app cannot see.
 
 ## License
