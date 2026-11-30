@@ -6,7 +6,7 @@
 
 **A two-sided live interpreter for Korean ⇄ English and Spanish ⇄ Korean that gets Korean politeness right.** Korean grammar changes with how polite you are being: 존댓말 (polite) or 반말 (casual). Most translators pick one and stay there. Puente listens to how the Korean speaker talks and answers in the same speech level, and it carries that level into Spanish as _usted_ or _tú_.
 
-**[Try it live on claude.ai](https://claude.ai/artifact/Gk8NtE8ZRWmZNfkmcewCfe)** (sign in with any Claude account; translation runs on your own plan) · **[Watch the demo](https://dojedaro.github.io/puente-translator/)** (a scripted sample conversation, no sign-in).
+**[Open the app on claude.ai](https://claude.ai/artifact/Gk8NtE8ZRWmZNfkmcewCfe)** (public link: the full interface, but claude.ai does not let link viewers call Claude, so translation runs only for the owner; the GIF below shows it live) · **[Watch the demo](https://dojedaro.github.io/puente-translator/)** (a scripted sample conversation).
 
 It runs as a [Claude artifact](https://claude.ai): the translation calls Claude through the artifact runtime, so it uses the viewer's own Claude plan. There is no API key and no server.
 
